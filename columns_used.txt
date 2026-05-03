@@ -1,0 +1,35 @@
+Using: advanced.csv (Box Scores Gamewise) 
+'gameid', 'date', 'type', 'playerid', 'player', 'team', 'home', 'away',
+'MIN', 'OFFRTG', 'DEFRTG', 'NETRTG', 'AST%', 'AST/TO', 'AST RATIO',
+'OREB%', 'DREB%', 'REB%', 'TO RATIO', 'EFG%', 'TS%', 'USG%', 'PACE',
+'PIE', 'win', 'season'
+
+Using: nba.sqlite (General Player Info)
+"""
+    SELECT 
+        cpi.person_id, 
+        cpi.country, 
+        cpi.nba_flag, 
+        cpi.draft_year, 
+        cpi.draft_round, 
+        cpi.draft_number,
+        dcs.position, 
+        dcs.height_wo_shoes, 
+        dcs.weight, 
+        dcs.wingspan, 
+        dcs.max_vertical_leap, 
+        dcs.lane_agility_time
+    FROM common_player_info cpi
+    LEFT JOIN (
+        SELECT * FROM draft_combine_stats 
+        GROUP BY player_id 
+    ) dcs ON cpi.person_id = dcs.player_id
+    """
+
+    Using all-stars.csv (Total allstar appearances- nba_pre_cleaning.csv doesn't have this data)
+    'Total'
+
+All Final Columns (Many columns dropped):
+MIN,OFFRTG,DEFRTG,NETRTG,AST%,AST/TO,AST RATIO,OREB%,DREB%,REB%,TO RATIO,EFG%,TS%,PACE,PIE,season,draft_round,draft_number,
+height_wo_shoes,weight,wingspan,max_vertical_leap,lane_agility_time,is_home,player_id,years_in_league,position_id,matchtype_flag,
+total_all_star_appearances,is_usa_flag
